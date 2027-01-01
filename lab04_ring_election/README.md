@@ -58,5 +58,25 @@ Một cuộc bầu cử cần khoảng 2N thông điệp (một vòng ELECTION, 
 ## Hoạt động và kết quả
 Nhiều node có thể khởi xướng cùng lúc: kết quả vẫn giống nhau nhưng tốn thêm thông điệp.
 
+## Các loại thông điệp
+| Thông điệp | Nội dung | Ý nghĩa |
+|---|---|---|
+| ELECTION | danh sách ID đã đi qua | thu thập các tiến trình còn sống |
+| OK | 1 byte xác nhận | node kế đã nhận; không có OK thì bỏ qua node đó |
+| COORDINATOR | leader mới, nơi phát | thông báo kết quả |
+| PING | không có | kiểm tra coordinator còn sống |
+
+## Độ phức tạp thông điệp
+Khi P5 chết còn 4 tiến trình. Với một nơi khởi xướng: ELECTION đi 4 chặng, COORDINATOR đi 4 chặng, mỗi chặng kèm một OK, cộng các lần gửi hụt tới P5. Tổng là O(N). Nếu k tiến trình cùng khởi xướng thì khoảng 2kN, xấu nhất O(N^2), vì bài này không triệt tiêu các cuộc bầu cử trùng.
+
+## Trường hợp biên
+| Tình huống | Xử lý |
+|---|---|
+| Node kế đã chết | không có OK sau 0,4 giây, gửi cho node sau nó |
+| Nhiều node cùng phát hiện lỗi | cùng cho một kết quả vì đều chọn ID lớn nhất |
+| P5 hồi phục | P5 khởi xướng bầu cử và trở lại làm coordinator |
+| Node chết khi đang giữ thông điệp | chưa xử lý, cần timeout để bầu lại |
+| Phân vùng mạng | chưa xử lý, có thể có hai coordinator |
+
 ## Lưu ý, giới hạn
 Mất thông điệp do node chết đúng lúc đang giữ nó thì cuộc bầu cử treo (chưa có timeout bầu lại). Phân vùng mạng có thể tạo hai coordinator.

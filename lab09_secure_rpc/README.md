@@ -39,5 +39,16 @@ KDC và server là 2 tiến trình asyncio, client là tiến trình chính; khu
 ## Hoạt động và kết quả
 Nonce là bộ đếm tăng dần trong phiên: gói phát lại có nonce <= nonce cuối bị từ chối. Vé dùng một lần và có hạn (vá điểm yếu Denning-Sacco).
 
+## Báo cáo bảo mật
+| Tấn công | Biện pháp |
+|---|---|
+| Nghe lén | AES-256-CBC với IV ngẫu nhiên |
+| Sửa gói tin | HMAC-SHA256, kiểm tra trước khi giải mã |
+| Phát lại RPC | nonce tăng dần trong phiên |
+| Phát lại vé | vé dùng một lần, hết hạn sau 30 giây |
+| Đoán sai mật khẩu | KDC từ chối MAC không hợp lệ |
+
+Khoá mã hoá và khoá MAC được dẫn xuất riêng từ cùng một khoá gốc.
+
 ## Lưu ý, giới hạn
 Mật khẩu demo viết sẵn trong mã; trạng thái chống phát lại mất khi server khởi động lại.

@@ -15,4 +15,5 @@
 [ABAC] subject={'name': 'sv', 'role': 'Subscriber'} action=multicast time=10:00 -> DENY
 [ABAC] subject={'name': 'admin', 'role': 'Publisher'} action=multicast time=07:59 -> DENY
 [ABAC] subject={'name': 'admin', 'role': 'Publisher'} action=multicast time=18:01 -> DENY
-[CHECK] ABAC chặn sai vai trò và ngoài giờ: PASS
+[ABAC] subject={'name': 'admin', 'role': 'Publisher'} action=delete time=10:00 -> DENY
+[CHECK] ABAC chặn sai vai trò, sai hành động và ngoài giờ: PASS

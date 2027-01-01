@@ -91,9 +91,9 @@ class KeyServer:
         self.ask("REKEY", blocks)
         return len(blocks)
 
-    def publish(self, subject, text, clock):
-        ok = (subject["role"] == POLICY["role"] and POLICY["from"] <= clock <= POLICY["to"])
-        print(f"[ABAC] subject={subject} action={POLICY['action']} time={clock} -> {'PERMIT' if ok else 'DENY'}")
+    def publish(self, subject, text, clock, action="multicast"):
+        ok = (subject["role"] == POLICY["role"] and action == POLICY["action"] and POLICY["from"] <= clock <= POLICY["to"])
+        print(f"[ABAC] subject={subject} action={action} time={clock} -> {'PERMIT' if ok else 'DENY'}")
         if not ok: return None
         got = self.ask("DATA", seal(self.keys[""], text.encode(), "data"))
         readers = [i for i, m in got.items() if m == text]
@@ -127,7 +127,8 @@ def main():
     assert ks.publish({"name": "sv", "role": "Subscriber"}, "x", "10:00") is None
     assert ks.publish(pub, "x", "07:59") is None
     assert ks.publish(pub, "x", "18:01") is None
-    print("[CHECK] ABAC chặn sai vai trò và ngoài giờ: PASS")
+    assert ks.publish(pub, "x", "10:00", action="delete") is None
+    print("[CHECK] ABAC chặn sai vai trò, sai hành động và ngoài giờ: PASS")
     ks.close()
 
 if __name__ == "__main__":

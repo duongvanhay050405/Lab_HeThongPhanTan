@@ -37,5 +37,15 @@ Chỉ dùng thư viện chuẩn của Python, không cần cài thêm.
 ## Hoạt động và kết quả
 NR+NW>N và NW>N/2. Mất 2 bản sao vẫn đọc/ghi được; mất 3 thì từ chối.
 
+## Thành phần
+- `Replica`: 5 tiến trình S1..S5, lưu `[version, writer, value, deleted_at]`.
+- `QuorumProxy`: gom NR hoặc NW bản sao, đọc lấy phiên bản cao nhất.
+
+## Hội tụ
+Mỗi khoảng 2 giây, một bản sao chọn ngẫu nhiên một peer, đẩy dữ liệu của mình và nhận lại phần mới hơn (push-pull). Bản sao ngoài nhóm ghi nhận dữ liệu qua gossip; số vòng kỳ vọng tăng theo O(log N).
+
+## Tombstone
+Xoá khoá là ghi một phiên bản mới có `deleted_at` khác 0 (death certificate, tương đương cờ `is_tombstone`). Nhờ vậy bản sao cũ không làm khoá đã xoá sống lại.
+
 ## Lưu ý, giới hạn
 Một bên ghi; chưa dọn tombstone quá hạn; UDP không gửi lại khi mất gói.

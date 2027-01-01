@@ -29,7 +29,9 @@ def node(me, log, recovered):
         for k in range(1, len(IDS)):
             nxt = IDS[(start + k) % len(IDS)]
             say(f"Send {msg[0]} {list(msg[1:])} -> P{nxt}")
-            if post(nxt, msg): return
+            if post(nxt, msg):
+                say(f"Recv OK <- P{nxt}")
+                return
             say(f"P{nxt} không trả lời, bỏ qua sang node kế")
 
     def elect():

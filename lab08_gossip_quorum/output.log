@@ -1,14 +1,14 @@
-[CLIENT] PUT ao-thun 40 (NW=3) -> ACK v1 từ S1, S2, S3
+[PROXY] PUT ao-thun 40 (NW=3) -> ACK v1 từ S1, S2, S3
 Trước gossip: S1:v1 S2:v1 S3:v1 S4:- S5:-
 [GOSSIP] S4 <-> S2: S4 nhận ao-thun v1 = 40
 [GOSSIP] S5 <-> S3: S5 nhận ao-thun v1 = 40
 Sau gossip:   S1:v1 S2:v1 S3:v1 S4:v1 S5:v1
-[CLIENT] DELETE ao-thun  (NW=3) -> ACK v2 từ S1, S2, S3
+[PROXY] DELETE ao-thun  (NW=3) -> ACK v2 từ S1, S2, S3
 Trước gossip: S1:v2† S2:v2† S3:v2† S4:v1 S5:v1
 [GOSSIP] S5 <-> S2: S5 nhận ao-thun v2 TOMBSTONE
 [GOSSIP] S4 <-> S2: S4 nhận ao-thun v2 TOMBSTONE
 Hội tụ tombstone: S1:v2† S2:v2† S3:v2† S4:v2† S5:v2†
-[CLIENT] PUT quan-jean 7 (NW=3) -> ACK v1 từ S3, S4, S5
+[PROXY] PUT quan-jean 7 (NW=3) -> ACK v1 từ S3, S4, S5
 Mất S1, S2: vẫn đọc/ghi được
 Mất thêm S3: không đủ quorum: cần 3, còn 2
 NR=1 NW=5: hợp lệ

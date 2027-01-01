@@ -57,9 +57,10 @@ async def replica_main(i):
 
 def run_replica(i):
     _sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-    asyncio.run(replica_main(i))
+    asyncio.SelectorEventLoop().run_until_complete(replica_main(i))
 
-class Client(asyncio.DatagramProtocol):
+class QuorumProxy(asyncio.DatagramProtocol):
+    """Proxy đứng giữa ứng dụng và 5 bản sao: gom quorum đọc/ghi."""
     ids = itertools.count(1)
     def __init__(self): self.waiting = {}
     def connection_made(self, t): self.t = t
@@ -91,7 +92,7 @@ async def write(c, key, value, nw=3, delete=False):
     ver = 1 + max((e[0] for _, e in got if e), default=0)
     entry = [ver, 1, value, time.time() if delete else 0]
     for i, _ in got: await c.ask(i, {"kind": "put", "key": key, "entry": entry})
-    print(f"[CLIENT] {'DELETE' if delete else 'PUT'} {key} {'' if delete else value} (NW={nw}) -> ACK v{ver} từ "
+    print(f"[PROXY] {'DELETE' if delete else 'PUT'} {key} {'' if delete else value} (NW={nw}) -> ACK v{ver} từ "
           + ", ".join(f"S{i}" for i, _ in got))
 
 async def read(c, key, nr=3):
@@ -104,7 +105,7 @@ async def main():
     loop = asyncio.get_running_loop()
     procs = {i: mp.Process(target=run_replica, args=(i,), daemon=True) for i in range(1, N + 1)}
     for p in procs.values(): p.start()
-    ct, c = await loop.create_datagram_endpoint(Client, ("127.0.0.1", 0))
+    ct, c = await loop.create_datagram_endpoint(QuorumProxy, ("127.0.0.1", 0))
     for i in procs:                                   # chờ cả 5 tiến trình sẵn sàng
         for _ in range(100):
             if await c.ask(i, {"kind": "switch", "on": False}): break
@@ -157,4 +158,5 @@ async def main():
     ct.close()
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    # Windows: loop mặc định (Proactor) ngừng nhận UDP sau khi gửi tới bản sao đã tắt
+    asyncio.SelectorEventLoop().run_until_complete(main())

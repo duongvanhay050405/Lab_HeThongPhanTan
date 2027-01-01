@@ -40,5 +40,16 @@ Join: 3 khối multicast + 4 unicast. Leave: 5 = 2h-1 khối.
 - Người rời không đọc được tin mới là forward secrecy (slide ghi "backward").
 - Số khối khi rời là 5, slide ghi 6 = d*h.
 
+## Danh sách kiểm chứng
+| Yêu cầu | Dòng trong log |
+|---|---|
+| Join rekey, O(log N) | `[JOIN] client 7: 3 khối multicast + 4 khối unicast` |
+| Leave rekey, O(log N) | `[LEAVE] client 6: 5 khối rekey` |
+| Backward secrecy | client 7 không đọc được bản tin cũ |
+| Forward secrecy | client 6 không giải mã được bản tin mới |
+| ABAC: Subject | `sv` vai trò Subscriber bị DENY |
+| ABAC: Action | hành động `delete` bị DENY |
+| ABAC: Time | 07:59 và 18:01 bị DENY |
+
 ## Lưu ý, giới hạn
 Khoá riêng phân phối trước; bản tin rekey chưa ký; thuộc tính chủ thể được tin là đúng.
