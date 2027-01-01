@@ -1,0 +1,28 @@
+[P1] CONFLICT DETECTED! [1, 0, 0] || [0, 3, 0]  (thư #1)
+[P1] CONFLICT DETECTED! [2, 0, 2] || [1, 4, 0]  (thư #201)
+[P2] CONFLICT DETECTED! [0, 1, 0] || [2, 0, 2]  (thư #101)
+[P0] CONFLICT DETECTED! [0, 2, 0] || [5, 0, 0]  (thư #102)
+[P1] CONFLICT DETECTED! [2, 1, 6] || [2, 5, 2]  (thư #202)
+
+  L   P0            P1            P2            Vector
+  1   o--> #1       |             |             [1, 0, 0]  gửi đồng bộ
+  1   |             o--> #101     |             [0, 1, 0]  gửi đồng bộ
+  2   o--> #2       |             |             [2, 0, 0]  gửi đồng bộ
+  2   |             o--> #102     |             [0, 2, 0]  gửi đồng bộ
+  3   *             |             |             [3, 0, 0]  rút tiền tại máy
+  3   |             *             |             [0, 3, 0]  rút tiền tại máy
+  3   |             |             -->o #2       [2, 0, 1]  nhận đồng bộ
+  4   *             |             |             [4, 0, 0]  rút tiền tại máy
+  4   |             -->o #1       |             [1, 4, 0]  nhận đồng bộ
+  4   |             |             o--> #201     [2, 0, 2]  gửi đồng bộ
+  5   *             |             |             [5, 0, 0]  rút tiền tại máy
+  5   |             -->o #201     |             [2, 5, 2]  nhận đồng bộ
+  5   |             |             -->o #101     [2, 1, 3]  nhận đồng bộ
+  6   -->o #102     |             |             [6, 2, 0]  nhận đồng bộ
+  6   |             |             *             [2, 1, 4]  rút tiền tại máy
+  7   |             |             *             [2, 1, 5]  rút tiền tại máy
+  8   |             |             o--> #202     [2, 1, 6]  gửi đồng bộ
+  9   |             -->o #202     |             [2, 6, 6]  nhận đồng bộ
+
+Sự kiện: 18, số cặp đồng thời: 77. Mọi cặp send/recv đúng thứ tự: PASS
+Phản ví dụ: L=1 < L=2 nhưng [1, 0, 0] || [0, 2, 0] => L(a)<L(b) KHÔNG suy ra a -> b

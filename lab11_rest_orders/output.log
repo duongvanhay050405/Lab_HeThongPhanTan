@@ -1,0 +1,19 @@
+[HTTP GET /api/v1/orders] -> 401 thiếu hoặc sai token
+[HTTP GET /api/v1/orders] -> 401 thiếu hoặc sai token
+[HTTP POST /api/v1/auth/token] -> 401 sai tài khoản hoặc mật khẩu
+[HTTP POST /api/v1/auth/token] -> 200 
+[HTTP POST /api/v1/orders] -> 201 NEW links=self,pay,cancel,update,delete
+[HTTP POST /api/v1/orders] -> 201 NEW links=self,pay,cancel,update,delete
+[HTTP POST /api/v1/orders] -> 400 dữ liệu không hợp lệ
+[HTTP POST /api/v1/orders] -> 400 dữ liệu không hợp lệ
+[HTTP GET /api/v1/orders/102] -> 200 NEW links=self,pay,cancel,update,delete
+[HTTP PUT /api/v1/orders/102] -> 200 NEW links=self,pay,cancel,update,delete
+[HTTP POST /api/v1/orders/102/ship] -> 409 không thể ship khi đơn đang NEW
+[HTTP POST /api/v1/orders/102/pay] -> 200 PAID links=self,ship,cancel
+[HTTP DELETE /api/v1/orders/102] -> 409 Cannot delete paid order
+[HTTP POST /api/v1/orders/102/ship] -> 200 SHIPPED links=self
+[HTTP POST /api/v1/orders/101/cancel] -> 200 CANCELLED links=self,delete
+[HTTP DELETE /api/v1/orders/101] -> 204 
+[HTTP GET /api/v1/orders/101] -> 404 không có đơn hàng
+[HTTP GET /api/v1/orders] -> 200  links=create
+[SPEC] Đã xuất openapi.yaml (OpenAPI 3.0.3), hợp lệ: PASS

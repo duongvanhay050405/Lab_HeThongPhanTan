@@ -1,0 +1,29 @@
+=== A. NFS: close-to-open + TTL ===
+[SV] LOOKUP 'thongbao.txt' -> FileHandle 0x92F59C
+[SV] OPEN: tải nội dung, mtime=1798313231902201129
+[SV] READ -> 'Thi ngay 10'
+[GV] LOOKUP 'thongbao.txt' -> FileHandle 0x92F59C
+[GV] OPEN: tải nội dung, mtime=1798313231902201129
+[GV] WRITE vào cache: 'Doi sang ngay 12'
+[GV] CLOSE: flush lên server
+[SV] READ -> 'Thi ngay 10'
+[SV] Trong TTL nên vẫn thấy bản cũ
+[SV] TTL hết, mtime 1798313231902201129 != 1798313232003190333 -> huỷ cache
+[SV] READ -> 'Doi sang ngay 12'
+
+=== B. HDFS: nhân bản 2x, phát hiện lỗi bằng heartbeat ===
+[HDFS_MASTER] slide.pdf#0 -> blk_1 trên ['DataNode_1', 'DataNode_3']
+[HDFS_MASTER] slide.pdf#1 -> blk_2 trên ['DataNode_2', 'DataNode_1']
+[HDFS_MASTER] slide.pdf#2 -> blk_3 trên ['DataNode_3', 'DataNode_2']
+[HDFS_MASTER] slide.pdf#3 -> blk_4 trên ['DataNode_1', 'DataNode_3']
+[HDFS_MASTER] slide.pdf#4 -> blk_5 trên ['DataNode_2', 'DataNode_1']
+[SYSTEM] Kill tiến trình DataNode_2
+[UPLOADER] Đọc được ngay khi một DataNode vừa chết (dùng bản sao còn lại)
+[HDFS_MASTER] DataNode_2 mất heartbeat -> DEAD
+[HDFS_MASTER] Re-replicate blk_2: DataNode_1 -> DataNode_3 (đủ 2 bản)
+[HDFS_MASTER] Re-replicate blk_3: DataNode_3 -> DataNode_1 (đủ 2 bản)
+[HDFS_MASTER] Re-replicate blk_5: DataNode_1 -> DataNode_3 (đủ 2 bản)
+[UPLOADER] Đã khôi phục 2 bản, nội dung nguyên vẹn: PASS
+
+=== C. File handle cũ ===
+[CLIENT] GETATTR 0x92F59C -> ESTALE

@@ -1,0 +1,5 @@
+[
+  {"field": "mssv",    "pattern": "^[A-Z][0-9]{2}[A-Z]{4}[0-9]{3}$", "message": "MSSV dạng B22DCCN001"},
+  {"field": "monhoc",  "pattern": "^[A-Z]{3}[0-9]{4}$",              "message": "Mã môn dạng INT1405"},
+  {"field": "tinchi",  "pattern": "^[1-6]$",                         "message": "Số tín chỉ từ 1 đến 6"}
+]

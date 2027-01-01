@@ -1,0 +1,6 @@
+cryptography
+fastapi
+uvicorn
+PyJWT
+PyYAML
+openapi-spec-validator

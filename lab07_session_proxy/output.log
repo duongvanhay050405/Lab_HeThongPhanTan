@@ -1,0 +1,37 @@
+=== Read-Your-Writes: đổi ảnh đại diện ===
+[PROXY] lan: write avatar='meo.png' @ S1, V_write={'S1': 1}
+[PROXY] Validation Failed! S2 {} < {'S1': 1}
+[PROXY] Fetch write set ['S1#1'] từ S1 -> S2
+[PROXY] lan: read avatar @ S2 -> 'meo.png', V_read={'S1': 1}
+
+=== Monotonic Reads: đọc số dư điểm thưởng ===
+[PROXY] shop: write diem=100 @ S1, V_write={'S1': 2}
+[PROXY] nam: read diem @ S1 -> 100, V_read={'S1': 2}
+[PROXY] Validation Failed! S3 {} < {'S1': 2}
+[PROXY] Fetch write set ['S1#1', 'S1#2'] từ S1 -> S3
+[PROXY] nam: read diem @ S3 -> 100, V_read={'S1': 2}
+
+=== Đối chứng: đọc thẳng bản sao, không qua proxy ===
+[PROXY] shop: write diem=250 @ S1, V_write={'S1': 3}
+[NO PROXY] S3 trả 100 (cũ)
+
+=== Bản sao nguồn mất liên lạc: proxy phải chờ ===
+[PROXY] lan: write bio='sinh vien PTIT' @ S1, V_write={'S1': 4}
+[PROXY] Validation Failed! S2 {'S1': 1} < {'S1': 4}
+[PROXY] S1 không trả lời
+[PROXY] Fetch write set ['S1#2'] từ S3 -> S2
+[PROXY] STALL lần 1
+[PROXY] Validation Failed! S2 {'S1': 2} < {'S1': 4}
+[PROXY] S1 không trả lời
+[PROXY] STALL lần 2
+[PROXY] Validation Failed! S2 {'S1': 2} < {'S1': 4}
+[PROXY] S1 không trả lời
+[PROXY] STALL lần 3
+[PROXY] Validation Failed! S2 {'S1': 2} < {'S1': 4}
+[PROXY] S1 không trả lời
+[PROXY] STALL lần 4
+[SYSTEM] S1 hồi phục
+[PROXY] Validation Failed! S2 {'S1': 2} < {'S1': 4}
+[PROXY] Fetch write set ['S1#3', 'S1#4'] từ S1 -> S2
+[PROXY] lan: read bio @ S2 -> 'sinh vien PTIT', V_read={'S1': 4}
+[CLIENT] Không lần đọc nào vi phạm bảo đảm phiên: PASS

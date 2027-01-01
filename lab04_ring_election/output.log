@@ -1,0 +1,46 @@
+[P1] sẵn sàng
+[P3] sẵn sàng
+[P2] sẵn sàng
+[P4] sẵn sàng
+[P5] sẵn sàng
+
+[SYSTEM] Kill coordinator P5
+[P2] Timeout: coordinator P5 không phản hồi!
+[P2] Khởi xướng bầu cử
+[P2] Send ELECTION [2] -> P3
+[P3] Send ELECTION [2, 3] -> P4
+[P4] Send ELECTION [2, 3, 4] -> P5
+[P4] P5 không trả lời, bỏ qua sang node kế
+[P4] Send ELECTION [2, 3, 4] -> P1
+[P1] Send ELECTION [2, 3, 4, 1] -> P2
+[P2] ELECTION đã đi hết vòng (2, 3, 4, 1) -> leader = P4
+[P2] Send COORDINATOR [4, 2] -> P3
+[P3] COORDINATOR: leader mới là P4
+[P3] Send COORDINATOR [4, 2] -> P4
+[P4] COORDINATOR: leader mới là P4
+[P4] Send COORDINATOR [4, 2] -> P5
+[P4] P5 không trả lời, bỏ qua sang node kế
+[P4] Send COORDINATOR [4, 2] -> P1
+[P1] COORDINATOR: leader mới là P4
+[P1] Send COORDINATOR [4, 2] -> P2
+[SYSTEM] P1..P4 đều công nhận P4: PASS
+
+[SYSTEM] P5 hồi phục
+[P5] sẵn sàng
+[P5] Khởi xướng bầu cử
+[P5] Send ELECTION [5] -> P1
+[P1] Send ELECTION [5, 1] -> P2
+[P2] Send ELECTION [5, 1, 2] -> P3
+[P3] Send ELECTION [5, 1, 2, 3] -> P4
+[P4] Send ELECTION [5, 1, 2, 3, 4] -> P5
+[P5] ELECTION đã đi hết vòng (5, 1, 2, 3, 4) -> leader = P5
+[P5] Send COORDINATOR [5, 5] -> P1
+[P1] COORDINATOR: leader mới là P5
+[P1] Send COORDINATOR [5, 5] -> P2
+[P2] COORDINATOR: leader mới là P5
+[P2] Send COORDINATOR [5, 5] -> P3
+[P3] COORDINATOR: leader mới là P5
+[P3] Send COORDINATOR [5, 5] -> P4
+[P4] COORDINATOR: leader mới là P5
+[P4] Send COORDINATOR [5, 5] -> P5
+[SYSTEM] Cả 5 node công nhận P5: PASS

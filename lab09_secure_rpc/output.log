@@ -1,0 +1,28 @@
+[CLIENT] Xin session key từ KDC (R_A=d2f1a45a9dff744e)
+[KDC] Tạo vé cho phongdaotao | Session Key đã sinh
+[SERVER] Giải mã vé OK, gửi challenge R_B=125864152989412
+[SERVER] Challenge Verified, người dùng = giangvien
+[CLIENT] Kênh an toàn đã thiết lập
+[CLIENT] RPC set_grade(B22DCCN001) nonce=1 (AES-CBC + HMAC)
+[SERVER] HMAC OK | set_grade(B22DCCN001) thực thi
+[CLIENT] RPC get_grade(B22DCCN001) nonce=2 (AES-CBC + HMAC)
+[SERVER] HMAC OK | get_grade(B22DCCN001) thực thi
+
+--- Phát lại gói RPC ---
+[SERVER] REJECT: REPLAY nonce 1
+[CLIENT] Bị từ chối: REPLAY nonce 1
+
+--- Sửa 1 bit ---
+[SERVER] REJECT: HMAC không khớp
+[CLIENT] Bị từ chối: HMAC không khớp
+
+--- Phát lại vé ---
+[SERVER] REJECT: vé bị phát lại
+[CLIENT] Bị từ chối: vé bị phát lại
+
+--- Sai mật khẩu ---
+[CLIENT] Xin session key từ KDC (R_A=e513d6a09082716e)
+[KDC] REJECT: không xác thực được người gọi
+[CLIENT] Bị từ chối: không xác thực được người gọi
+
+[SYSTEM] 4/4 tấn công bị chặn: PASS

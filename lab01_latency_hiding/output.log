@@ -1,0 +1,9 @@
+RTT giả lập 300 ms. Tải luật về client một lần: 317 ms
+
+Trường hợp      Server-only   Client trước
+MSSV sai           302.1 ms       0.015 ms
+mã môn sai         301.8 ms       0.008 ms
+tín chỉ sai        301.9 ms       0.011 ms
+hợp lệ             301.9 ms     301.887 ms
+
+Tổng (tính cả lần tải luật): 1208 ms -> 619 ms; request đăng ký: 4 -> 1

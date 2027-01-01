@@ -1,0 +1,48 @@
+
+[COORD] T1 Log START_2PC -> Multicast VOTE_REQUEST {'HaNoi': -300, 'DaNang': 100, 'HCM': 200}
+[HaNoi] Log VOTE_COMMIT (-300) -> Reply VOTE_COMMIT
+[DaNang] Log VOTE_COMMIT (+100) -> Reply VOTE_COMMIT
+[HCM] Log VOTE_COMMIT (+200) -> Reply VOTE_COMMIT
+[COORD] votes=['VOTE_COMMIT', 'VOTE_COMMIT', 'VOTE_COMMIT'] -> Log GLOBAL_COMMIT -> Multicast
+[HaNoi] Recv GLOBAL_COMMIT -> Apply -> ACK
+[DaNang] Recv GLOBAL_COMMIT -> Apply -> ACK
+[HCM] Recv GLOBAL_COMMIT -> Apply -> ACK
+[SYSTEM] T1: GLOBAL_COMMIT
+
+[COORD] T2 Log START_2PC -> Multicast VOTE_REQUEST {'DaNang': -900, 'HCM': 900}
+[DaNang] không đủ số dư -> Log VOTE_ABORT -> Reply VOTE_ABORT
+[HCM] Log VOTE_COMMIT (+900) -> Reply VOTE_COMMIT
+[COORD] votes=['VOTE_ABORT', 'VOTE_COMMIT'] -> Log GLOBAL_ABORT -> Multicast
+[HCM] Recv GLOBAL_ABORT -> Rollback -> ACK
+[SYSTEM] T2: GLOBAL_ABORT
+[SYSTEM] DaNang (vừa vote ABORT) khởi động lại, dựng trạng thái từ WAL
+[DaNang] Số dư khôi phục: 600
+
+[COORD] T3 Log START_2PC -> Multicast VOTE_REQUEST {'HaNoi': -100, 'HCM': 100}
+[HaNoi] Log VOTE_COMMIT (-100) -> Reply VOTE_COMMIT
+[HCM] Log VOTE_COMMIT (+100) -> Reply VOTE_COMMIT
+[COORD] votes=['VOTE_COMMIT', 'VOTE_COMMIT'] -> Log GLOBAL_COMMIT -> Multicast
+[HaNoi] Recv GLOBAL_COMMIT -> Apply -> ACK
+[HCM] *** CRASH: mất RAM, đóng cổng ***
+[SYSTEM] T3: GLOBAL_COMMIT (còn chi nhánh chưa ACK)
+[SYSTEM] Khởi động lại HCM từ WAL
+[HCM] RECOVERY: T3 còn READY -> hỏi coordinator
+[HCM] Recv GLOBAL_COMMIT -> Apply -> ACK
+
+[COORD] T4 Log START_2PC -> Multicast VOTE_REQUEST {'HaNoi': -50, 'DaNang': 50}
+[HaNoi] Log VOTE_COMMIT (-50) -> Reply VOTE_COMMIT
+[DaNang] Log VOTE_COMMIT (+50) -> Reply VOTE_COMMIT
+[COORD] *** CRASH sau phase 1 *** -> chi nhánh bị BLOCKED
+
+[COORD] T5 Log START_2PC -> Multicast VOTE_REQUEST {'HaNoi': -10, 'HCM': 10}
+[HaNoi] tài khoản đang khoá bởi T4 -> Log VOTE_ABORT -> Reply VOTE_ABORT
+[HCM] Log VOTE_COMMIT (+10) -> Reply VOTE_COMMIT
+[COORD] votes=['VOTE_ABORT', 'VOTE_COMMIT'] -> Log GLOBAL_ABORT -> Multicast
+[HCM] Recv GLOBAL_ABORT -> Rollback -> ACK
+[SYSTEM] T5: GLOBAL_ABORT
+[COORD] RECOVERY: T4 chưa quyết định -> presumed abort
+[HaNoi] Recv GLOBAL_ABORT -> Rollback -> ACK
+[DaNang] Recv GLOBAL_ABORT -> Rollback -> ACK
+
+[SYSTEM] Số dư cuối: {'HaNoi': 600, 'DaNang': 600, 'HCM': 1100}
+[SYSTEM] Tổng tiền bảo toàn, không còn khoá: PASS

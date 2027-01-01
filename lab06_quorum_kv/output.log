@@ -1,0 +1,36 @@
+=== Kiểm tra cấu hình (N=5) ===
+NR=1 NW=5: HỢP LỆ
+NR=3 NW=3: HỢP LỆ
+NR=2 NW=4: HỢP LỆ
+NR=2 NW=3: KHÔNG HỢP LỆ - NR+NW=5 <= N=5 (đọc có thể không thấy bản mới)
+NR=4 NW=2: KHÔNG HỢP LỆ - NW=2 <= N/2=2.5 (hai lần ghi có thể không giao nhau)
+
+=== Đọc nhiều (ROWA): N=5, NR=1, NW=5 ===
+  GHI diem=7 v1 vào ['S1', 'S2', 'S3', 'S4', 'S5']
+  GHI diem=9 v2 vào ['S1', 'S2', 'S3', 'S4', 'S5']
+  ĐỌC diem từ ['S5'] -> 9 (v2)
+  Chịu lỗi: ghi được khi chết tối đa 0 node, đọc được khi chết tối đa 4 node
+
+=== Ghi nhiều (NW nhỏ nhất): N=5, NR=3, NW=3 ===
+  GHI diem=7 v1 vào ['S1', 'S2', 'S3']
+  GHI diem=9 v2 vào ['S1', 'S2', 'S3']
+  ĐỌC diem từ ['S5', 'S4', 'S3'] -> 9 (v2)
+  Chịu lỗi: ghi được khi chết tối đa 2 node, đọc được khi chết tối đa 2 node
+
+=== Cân bằng: N=5, NR=2, NW=4 ===
+  GHI diem=7 v1 vào ['S1', 'S2', 'S3', 'S4']
+  GHI diem=9 v2 vào ['S1', 'S2', 'S3', 'S4']
+  ĐỌC diem từ ['S5', 'S4'] -> 9 (v2)
+  Chịu lỗi: ghi được khi chết tối đa 1 node, đọc được khi chết tối đa 3 node
+
+=== Lỗi node với N=5, NR=2, NW=4 ===
+  GHI diem=10 v3 vào ['S2', 'S3', 'S4', 'S5']
+  ĐỌC diem từ ['S2', 'S3'] -> 10 (v3)
+  GHI diem=8: TỪ CHỐI, còn 3 bản sao < NW=4
+  ĐỌC diem từ ['S5', 'S4'] -> 10 (v3)
+  Đọc vẫn đúng, ghi bị chặn: PASS
+
+=== Đối chứng: cấu hình sai N=5, NR=2, NW=3 ===
+  GHI diem=9 v1 vào ['S1', 'S2', 'S3']
+  ĐỌC diem từ ['S5', 'S4'] -> None (v0)
+  Đọc cũ vì nhóm đọc không giao nhóm ghi: đã tái hiện

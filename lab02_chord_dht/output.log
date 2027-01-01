@@ -1,0 +1,20 @@
+=== RPC stub ===
+  [NAMING] 'may-tinh' -> 127.0.0.1:36681
+  [CLIENT STUB] marshal add(2, 3), gửi đi
+  [SERVER STUB] unmarshal id=1 add(2, 3)
+  [CLIENT STUB] nhận reply id=1 result=5
+RPC end-to-end: PASS
+
+Vòng: chi(9598) -> an(16359) -> nam(17036) -> khoa(18406) -> giang(18843) -> binh(30925) -> minh(42510) -> dung(49798) -> linh(53340) -> ha(58176)
+Finger của an: ['nam', 'khoa', 'giang', 'binh', 'minh', 'dung']
+
+[an] nhắn 'linh': 2 hop, tới cổng 36139
+linh đổi địa chỉ 36139 -> 39727, ID vẫn 53340: tin đã đến
+
+[LỖI] chi chết, CHƯA sửa bảng định tuyến
+Tin vẫn đến nhờ successor list và bản sao danh bạ
+
+Kiểm chứng O(log N):
+  N=8    hop trung bình 1.27   log2(N)=3
+  N=32   hop trung bình 2.16   log2(N)=5
+  N=128  hop trung bình 3.04   log2(N)=7

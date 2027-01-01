@@ -1,0 +1,428 @@
+openapi: 3.0.3
+info:
+  title: Order Management API
+  version: 1.0.0
+paths:
+  /api/v1/auth/token:
+    post:
+      summary: Login
+      operationId: login_api_v1_auth_token_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/orders:
+    get:
+      summary: List Orders
+      operationId: list_orders_api_v1_orders_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderList'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+      - HTTPBearer: []
+    post:
+      summary: Create
+      operationId: create_api_v1_orders_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderIn'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+      - HTTPBearer: []
+  /api/v1/orders/{oid}:
+    get:
+      summary: Read
+      operationId: read_api_v1_orders__oid__get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: oid
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Oid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+    put:
+      summary: Update
+      operationId: update_api_v1_orders__oid__put
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: oid
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Oid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Bad Request
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+    delete:
+      summary: Delete
+      operationId: delete_api_v1_orders__oid__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: oid
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Oid
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+  /api/v1/orders/{oid}/pay:
+    post:
+      summary: Pay
+      operationId: pay_order
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: oid
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Oid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+  /api/v1/orders/{oid}/cancel:
+    post:
+      summary: Cancel
+      operationId: cancel_order
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: oid
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Oid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+  /api/v1/orders/{oid}/ship:
+    post:
+      summary: Ship
+      operationId: ship_order
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: oid
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Oid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Unauthorized
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Conflict
+components:
+  schemas:
+    Error:
+      properties:
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+      - detail
+      title: Error
+    Link:
+      properties:
+        href:
+          type: string
+          title: Href
+        method:
+          type: string
+          title: Method
+      type: object
+      required:
+      - href
+      - method
+      title: Link
+    Login:
+      properties:
+        username:
+          type: string
+          title: Username
+        password:
+          type: string
+          title: Password
+      type: object
+      required:
+      - username
+      - password
+      title: Login
+    Order:
+      properties:
+        item:
+          type: string
+          minLength: 1
+          pattern: \S
+          title: Item
+        quantity:
+          type: integer
+          minimum: 1.0
+          title: Quantity
+        id:
+          type: integer
+          title: Id
+        status:
+          type: string
+          title: Status
+        _links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+          title: Links
+      type: object
+      required:
+      - item
+      - quantity
+      - id
+      - status
+      - _links
+      title: Order
+    OrderIn:
+      properties:
+        item:
+          type: string
+          minLength: 1
+          pattern: \S
+          title: Item
+        quantity:
+          type: integer
+          minimum: 1.0
+          title: Quantity
+      type: object
+      required:
+      - item
+      - quantity
+      title: OrderIn
+    OrderList:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/Order'
+          type: array
+          title: Items
+        _links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+          title: Links
+      type: object
+      required:
+      - items
+      - _links
+      title: OrderList
+    Token:
+      properties:
+        access_token:
+          type: string
+          title: Access Token
+        token_type:
+          type: string
+          title: Token Type
+          default: Bearer
+      type: object
+      required:
+      - access_token
+      title: Token
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      scheme: bearer
